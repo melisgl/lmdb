@@ -6,19 +6,11 @@
 
 (cffi:define-foreign-library liblmdb
   (:darwin (:or "liblmdb.dylib" "liblmdb.1.dylib"))
-  (:unix  (:or "liblmdb.so" "liblmdb.so.0" "liblmdb.so.0.0.0"))
+  (:unix  (:or "liblmdb.so.0.0.0" "liblmdb.so.0" "liblmdb.so"))
   (:win32 "liblmdb.dll")
   (t (:default "liblmdb")))
 
 (cffi:use-foreign-library liblmdb)
-
-(defun errno-value (keyword)
-  (cffi:foreign-enum-value 'osicat-posix::errno-values keyword))
-
-(defparameter +enoent+ (errno-value :enoent))
-(defparameter +eagain+ (errno-value :eagain))
-(defparameter +eacces+ (errno-value :eacces))
-(defparameter +einval+ (errno-value :einval))
 
 ;;; Singleton to reduce consing.
 (alexandria:define-constant +null-pointer+ (cffi:null-pointer)
